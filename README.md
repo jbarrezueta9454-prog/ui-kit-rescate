@@ -1,7 +1,7 @@
 # UI Kit: Sistema de Gestión de Rescates
 
 Design System en CSS3 puro. Actividad 5, Universidad Técnica de Manabí.
-Autor: Clarens Wanderley Constante Cano.
+Autor: JUAN DAVID BARREZUETA PARRAGA.
 
 ## Archivos
 - `index.html`: página de demostración de los componentes.
