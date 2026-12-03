@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Design System del Sistema de Gestión de Rescates">
+  <title>UI Kit | Sistema de Gestión de Rescates</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="btn btn--secundario saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>Design System: Rescate Animal</h1>
+      <p>Biblioteca de componentes del Sistema de Gestión de Rescates.</p>
+      <nav class="menu" aria-label="Secciones del UI Kit">
+        <a href="#colores">Colores</a>
+        <a href="#botones">Botones</a>
+        <a href="#formularios">Formularios</a>
+        <a href="#tarjetas">Tarjetas</a>
+        <a href="#alertas">Alertas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+
+    <!-- ===== COLORES Y TIPOGRAFÍA ===== -->
+    <section id="colores" class="seccion" aria-labelledby="t-colores">
+      <h2 id="t-colores">1. Paleta de colores y tipografía</h2>
+      <ul class="grid paleta">
+        <li class="muestra">Primario<br>#1B6E5A</li>
+        <li class="muestra">Secundario<br>#34558B</li>
+        <li class="muestra">Éxito<br>#1E7A34</li>
+        <li class="muestra">Error<br>#B3261E</li>
+        <li class="muestra">Advertencia<br>#F2B134</li>
+      </ul>
+      <p>Tipografía base: Segoe UI, con Roboto, Helvetica y Arial como respaldo.</p>
+    </section>
+
+    <!-- ===== BOTONES ===== -->
+    <section id="botones" class="seccion" aria-labelledby="t-botones">
+      <h2 id="t-botones">2. Botones</h2>
+      <p>Pase el cursor (hover) o use la tecla Tab (focus) para ver los estados.</p>
+      <div class="grupo grupo--botones">
+        <button type="button" class="btn btn--primario">Registrar rescate</button>
+        <button type="button" class="btn btn--secundario">Ver detalles</button>
+        <button type="button" class="btn btn--peligro">Eliminar caso</button>
+        <button type="button" class="btn btn--primario" disabled>Deshabilitado</button>
+      </div>
+    </section>
+
+    <!-- ===== FORMULARIOS ===== -->
+    <section id="formularios" class="seccion" aria-labelledby="t-form">
+      <h2 id="t-form">3. Formularios</h2>
+      <p>Los campos marcados con * son obligatorios.</p>
+      <form class="pila" action="#" method="get">
+        <div class="grid">
+          <div class="campo">
+            <label class="campo__etiqueta" for="nombre">Nombre del reportante</label>
+            <input class="campo__control" type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Ej. Ana Pérez" required>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="correo">Correo electrónico</label>
+            <input class="campo__control" type="email" id="correo" name="correo" autocomplete="email" placeholder="nombre@correo.com" required>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="especie">Especie</label>
+            <select class="campo__control" id="especie" name="especie" required>
+              <option value="">Seleccione una opción</option>
+              <option value="perro">Perro</option>
+              <option value="gato">Gato</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="telefono">Teléfono (ejemplo de error)</label>
+            <input class="campo__control" type="tel" id="telefono" name="telefono" value="09-abc" aria-invalid="true" aria-describedby="error-telefono">
+            <span class="campo__error" id="error-telefono">Ingrese solo números.</span>
+          </div>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="detalle">Descripción del caso</label>
+          <textarea class="campo__control" id="detalle" name="detalle" rows="3" aria-describedby="ayuda-detalle"></textarea>
+          <span class="campo__ayuda" id="ayuda-detalle">Indique la ubicación y el estado del animal.</span>
+        </div>
+        <div class="grupo grupo--botones">
+          <button type="submit" class="btn btn--primario">Enviar reporte</button>
+          <button type="reset" class="btn btn--secundario">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== TARJETAS ===== -->
+    <section id="tarjetas" class="seccion" aria-labelledby="t-cards">
+      <h2 id="t-cards">4. Tarjetas de animales</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card__imagen" role="img" aria-label="Ilustración de un perro">🐶</div>
+          <div class="card__cuerpo">
+            <h3>Max</h3>
+            <div class="grupo">
+              <span class="badge estado--alta">Urgencia alta</span>
+              <span class="badge estado--info">En atención</span>
+            </div>
+            <dl class="card__datos">
+              <dt>Especie</dt><dd>Perro</dd>
+              <dt>Edad</dt><dd>3 años aprox.</dd>
+              <dt>Ubicación</dt><dd>Parque central</dd>
+            </dl>
+            <a class="btn btn--primario btn--bloque" href="#formularios" aria-label="Reportar novedad de Max">Reportar novedad</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__imagen" role="img" aria-label="Ilustración de un gato">🐱</div>
+          <div class="card__cuerpo">
+            <h3>Luna</h3>
+            <div class="grupo">
+              <span class="badge estado--media">Urgencia media</span>
+              <span class="badge estado--advertencia">En observación</span>
+            </div>
+            <dl class="card__datos">
+              <dt>Especie</dt><dd>Gato</dd>
+              <dt>Edad</dt><dd>1 año aprox.</dd>
+              <dt>Ubicación</dt><dd>Mercado municipal</dd>
+            </dl>
+            <a class="btn btn--primario btn--bloque" href="#formularios" aria-label="Reportar novedad de Luna">Reportar novedad</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__imagen" role="img" aria-label="Ilustración de un conejo">🐰</div>
+          <div class="card__cuerpo">
+            <h3>Copito</h3>
+            <div class="grupo">
+              <span class="badge estado--baja">Urgencia baja</span>
+              <span class="badge estado--exito">En adopción</span>
+            </div>
+            <dl class="card__datos">
+              <dt>Especie</dt><dd>Conejo</dd>
+              <dt>Edad</dt><dd>8 meses aprox.</dd>
+              <dt>Ubicación</dt><dd>Refugio</dd>
+            </dl>
+            <a class="btn btn--primario btn--bloque" href="#formularios" aria-label="Reportar novedad de Copito">Reportar novedad</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== BADGES Y ALERTAS ===== -->
+    <section id="alertas" class="seccion" aria-labelledby="t-alertas">
+      <h2 id="t-alertas">5. Alertas y etiquetas</h2>
+      <h3>Urgencia del caso</h3>
+      <div class="grupo">
+        <span class="badge estado--alta">Alta</span>
+        <span class="badge estado--media">Media</span>
+        <span class="badge estado--baja">Baja</span>
+      </div>
+      <h3>Estado del caso</h3>
+      <div class="grupo">
+        <span class="badge estado--advertencia">Pendiente</span>
+        <span class="badge estado--info">En atención</span>
+        <span class="badge estado--exito">Rescatado</span>
+        <span class="badge estado--error">Cancelado</span>
+      </div>
+      <h3>Mensajes del sistema</h3>
+      <div class="alerta estado--exito" role="status"><strong>Éxito:</strong> el rescate se registró correctamente.</div>
+      <div class="alerta estado--advertencia" role="status"><strong>Advertencia:</strong> faltan datos de ubicación.</div>
+      <div class="alerta estado--error" role="alert"><strong>Error:</strong> no se pudo guardar el reporte.</div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Sistema de Gestión de Rescates &middot; Clarens Wanderley Constante Cano &middot; UTM 2026</p>
+  </footer>
+</body>
+</html>
